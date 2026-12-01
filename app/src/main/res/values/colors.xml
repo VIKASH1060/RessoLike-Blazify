@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#000000</color>
+    <color name="primary_dark">#0a0a0a</color>
+    <color name="accent">#ff6b6b</color>
+    <color name="surface">#121212</color>
+    <color name="surface_elevated">#1a1a1a</color>
+    <color name="text_primary">#ffffff</color>
+    <color name="text_secondary">#b3b3b3</color>
+    <color name="text_hint">#666666</color>
+    <color name="divider">#2a2a2a</color>
+    <color name="playbar_bg">#0f0f0f</color>
+</resources>
