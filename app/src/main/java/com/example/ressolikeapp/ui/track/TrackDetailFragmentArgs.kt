@@ -1,15 +1,22 @@
 package com.example.ressolikeapp.ui.track
 
 import android.os.Bundle
-import com.example.ressolikeapp.R
 
-class TrackDetailFragmentArgs private constructor(
+data class TrackDetailFragmentArgs(
     val trackId: String,
     val trackTitle: String,
     val trackArtist: String,
     val trackArtwork: String,
     val blazifyUrl: String
 ) {
+    fun toBundle(): Bundle = Bundle().apply {
+        putString("trackId", trackId)
+        putString("trackTitle", trackTitle)
+        putString("trackArtist", trackArtist)
+        putString("trackArtwork", trackArtwork)
+        putString("blazifyUrl", blazifyUrl)
+    }
+
     companion object {
         fun fromBundle(bundle: Bundle): TrackDetailFragmentArgs {
             return TrackDetailFragmentArgs(
@@ -19,16 +26,6 @@ class TrackDetailFragmentArgs private constructor(
                 trackArtwork = bundle.getString("trackArtwork") ?: "",
                 blazifyUrl = bundle.getString("blazifyUrl") ?: ""
             )
-        }
-
-        fun toBundle(args: TrackDetailFragmentArgs): Bundle {
-            return Bundle().apply {
-                putString("trackId", args.trackId)
-                putString("trackTitle", args.trackTitle)
-                putString("trackArtist", args.trackArtist)
-                putString("trackArtwork", args.trackArtwork)
-                putString("blazifyUrl", args.blazifyUrl)
-            }
         }
     }
 }

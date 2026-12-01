@@ -1,20 +1,21 @@
 package com.example.ressolikeapp.data
 
 import android.app.Application
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
-import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
-import androidx.core.app.NotificationManagerCompat
 import com.google.android.exoplayer2.ExoPlayer
 import com.google.android.exoplayer2.MediaItem
 import com.google.android.exoplayer2.SimpleExoPlayer
-import com.example.ressolikeapp.R
+import com.example.ressolikeapp.MainActivity
 import com.example.ressolikeapp.model.Track
 
-class PlayerManager application: Application() {
+class PlayerManager : Application() {
     private val player by lazy {
         SimpleExoPlayer.Builder(this).build()
     }
@@ -52,9 +53,20 @@ class MusicService : Service() {
     override fun onBind(intent: Intent): IBinder? = null
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
+        createChannel()
         player = SimpleExoPlayer.Builder(this).build()
         startForeground(NOTIFICATION_ID, buildNotification())
         return START_STICKY
+    }
+
+    private fun createChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                CHANNEL_ID, "Music Playback", NotificationManager.IMPORTANCE_LOW
+            )
+            val nm = getSystemService(NotificationManager::class.java)
+            nm.createNotificationChannel(channel)
+        }
     }
 
     private fun buildNotification(): android.app.Notification {
